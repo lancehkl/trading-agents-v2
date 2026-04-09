@@ -203,9 +203,8 @@ class V2bEngine:
 
         # ── In position: check exits ────────────────────────────────
         if current_position > 0 and entry_price is not None:
-            today_high = float(data["high"].iloc[-1])
-            hh = highest_high if highest_high is not None else today_high
-            hh = max(hh, today_high)
+            hh = highest_high if highest_high is not None else close
+            hh = max(hh, close)
 
             # Trailing / chandelier stop
             if self.exit_mode == "chandelier":

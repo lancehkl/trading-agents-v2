@@ -187,9 +187,9 @@ class V2bOrchestrator:
 
         elif sig.action == "hold" and state.position > 0:
             # Update trailing stop / highest_high
-            curr_high = float(df["high"].iloc[-1])
-            if state.highest_high is None or curr_high > state.highest_high:
-                state.highest_high = curr_high
+            curr_close = float(df["close"].iloc[-1])
+            if state.highest_high is None or curr_close > state.highest_high:
+                state.highest_high = curr_close
 
         self.state_mgr.save(state)
 
