@@ -235,11 +235,10 @@ def run_backtest(
             position = total
             pyramided = True
 
-        # ── Update trailing high (use intraday high, not close) ─────
+        # ── Update trailing high ────────────────────────────────────
         if position > 0:
-            today_high = float(row["high"])
-            if highest_high is None or today_high > highest_high:
-                highest_high = today_high
+            if highest_high is None or close > highest_high:
+                highest_high = close
 
         # ── Mark-to-market equity for curve ────────────────────────
         if position > 0 and entry_price is not None:
