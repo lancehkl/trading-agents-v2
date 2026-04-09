@@ -231,11 +231,10 @@ class BacktestEngine:
                     today.date(), exec_price, add_n, total, realized_equity,
                 )
 
-            # ── Update trailing high (use intraday high, not close) ──
+            # ── Update trailing high ───────────────────────────────
             if position > 0:
-                today_high = float(row["high"])
-                if highest_high is None or today_high > highest_high:
-                    highest_high = today_high
+                if highest_high is None or close > highest_high:
+                    highest_high = close
 
             # ── Mark-to-market equity (key fix: includes unrealized PnL) ──
             if position > 0 and entry_price is not None:
